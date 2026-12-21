@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOEIC Reading - Giảng viên</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142D4E;--pri:#2563EB;--bg:#F8FAFC;--ink:#142D4E;--mute:#475569;--line:#E2E8F0;--ok:#047857;--bad:#B91C1C;--warn:#92400E}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 'Be Vietnam Pro',system-ui,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+aside{width:250px;flex:0 0 250px;background:var(--navy);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px;padding:0 8px 22px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--pri);display:block}
+.nav{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:10px;color:#cbd5e1;font-weight:500;cursor:pointer;border:0;background:none;font:inherit;text-align:left;width:100%}
+.nav:hover{background:#1e3f6b;color:#fff}.nav.on{background:var(--pri);color:#fff}
+.wrap{flex:1;min-width:0;display:flex;flex-direction:column}
+header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+header h1{margin:0;font-size:20px;font-weight:700}
+.av{width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+main{padding:32px;display:flex;flex-direction:column;gap:24px;max-width:1200px;width:100%}
+.view{display:none;flex-direction:column;gap:24px}.view.on{display:flex}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.06);padding:24px}
+.card h2{margin:0 0 14px;font-size:16px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.cards .card{padding:20px}.cards .l{color:var(--mute);font-weight:500}.cards .v{font-size:32px;font-weight:800;margin-top:4px}
+button.b{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;transition:background .15s}
+button.b:hover{background:#1d4ed8}
+button.s{background:#fff;color:var(--ink);border:1px solid #cbd5e1;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.s:hover{background:#eff6ff}
+button.d{background:#fef2f2;color:var(--bad);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th{color:var(--mute);font-weight:500;text-align:left;padding:10px 8px}
+td{padding:14px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.tag{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.pub{background:#dcfce7;color:#166534}.draft{background:#fef3c7;color:var(--warn)}
+.drop{border:2px dashed var(--pri);background:#eff6ff;border-radius:16px;padding:44px;text-align:center;cursor:pointer}
+.drop.over{background:#dbeafe}.drop b{font-size:18px;display:block;margin-bottom:4px}.drop span{color:var(--mute)}
+.err{border:2px solid var(--bad);border-radius:16px;padding:20px;background:#fff;color:var(--bad)}
+.err ul{color:var(--ink);margin:8px 0 0;padding-left:18px;line-height:1.9}
+.okmsg{border-radius:16px;padding:20px;background:#ecfdf5;color:var(--ok);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.muted{color:var(--mute)}
+.bar{display:flex;align-items:center;gap:14px;margin:10px 0}.bar .n{width:70px;font-weight:600}
+.bar .t{flex:1;height:12px;background:var(--line);border-radius:6px}.bar .t i{display:block;height:12px;border-radius:6px;background:var(--bad)}.bar .c{width:110px;text-align:right;color:var(--mute);font-size:13px}
+.split{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.qs{flex:2 1 460px;min-width:0}.nvg{flex:1 1 240px;position:sticky;top:16px}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:#fff}
+.passage{background:#f1f5f9;border-radius:10px;padding:12px;margin-bottom:10px;white-space:pre-wrap;color:var(--mute);font-size:13px}
+.opt{display:flex;gap:10px;align-items:center;min-height:40px;padding:6px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-top:8px}
+.opt.right{border-color:var(--ok);background:#ecfdf5}.opt b{width:26px;height:26px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 26px}
+.opt.right b{background:var(--ok);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid a{height:36px;border-radius:8px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+.grid a:hover{background:var(--pri);color:#fff}
+textarea,select{font:inherit;width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;margin-top:8px}
+select{width:auto;margin:0}
+#toast{position:fixed;right:24px;top:24px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;display:none;z-index:9;font-weight:600}
+@media(max-width:860px){body{flex-direction:column}aside{width:auto;flex:none;height:auto;position:static;flex-direction:row;flex-wrap:wrap}.logo{display:none}main{padding:16px}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<aside>
+  <div class="logo"><i></i>TOEIC EXAM</div>
+  <button class="nav on" data-v="dash" onclick="show('dash')">Dashboard</button>
+  <button class="nav" data-v="exams" onclick="show('exams')">Quản lý đề thi</button>
+  <button class="nav" data-v="imp" onclick="show('imp')">Nhập đề từ Word</button>
+  <button class="nav" data-v="stat" onclick="show('stat')">Thống kê</button>
+</aside>
+<div class="wrap">
+<header><h1 id="title">Dashboard</h1><div class="av">BN</div></header>
+<main>
+  <div class="view on" id="v-dash">
+    <div class="cards">
+      <div class="card"><div class="l">Tổng số đề thi</div><div class="v" id="kExams">0</div></div>
+      <div class="card"><div class="l">Đã xuất bản</div><div class="v" id="kPub">0</div></div>
+      <div class="card"><div class="l">Bản nháp</div><div class="v" id="kDraft">0</div></div>
+    </div>
+    <div class="card"><h2>Bắt đầu nhanh</h2><div class="row"><button class="b" onclick="show('imp')">Nhập đề từ Word</button><button class="s" onclick="show('exams')">Xem danh sách đề</button></div></div>
+  </div>
+
+  <div class="view" id="v-exams">
+    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Danh sách đề thi</h2><button class="b" onclick="show('imp')">Thêm đề từ Word</button></div>
+      <table><thead><tr><th>Mã</th><th>Tên đề</th><th>Thời gian</th><th>Trạng thái</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+    <div class="card" id="previewBox" style="display:none"><h2 id="prevTitle">Xem trước và chỉnh sửa</h2>
+      <div class="split"><div class="qs" id="preview"></div><div class="nvg card" style="padding:18px"><h2>Danh sách câu</h2><div class="grid" id="nav"></div></div></div></div>
+  </div>
+
+  <div class="view" id="v-imp">
+    <div class="drop" id="drop" onclick="$('file').click()"><b>Kéo thả file .docx vào đây</b><span>hoặc bấm để chọn file</span><input type="file" id="file" accept=".docx" hidden></div>
+    <div class="row"><span id="fname" class="muted">Chưa chọn file</span><button class="b" onclick="upload()">Tải lên và kiểm tra</button></div>
+    <div id="upmsg"></div>
+  </div>
+
+  <div class="view" id="v-stat">
+    <div class="card"><h2>Chọn đề để xem thống kê</h2><div class="row" id="statPick"></div></div>
+    <div class="card" id="statsBox" style="display:none"><h2 id="statsTitle">Thống kê</h2><div id="stats"></div></div>
+  </div>
+</main>
+</div>
+<script>
+const API='/api/v1/exams',$=id=>document.getElementById(id),L='ABCD';
+const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const titles={dash:'Dashboard',exams:'Quản lý đề thi',imp:'Nhập đề từ file Word',stat:'Thống kê'};
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$('title').textContent=titles[v];if(v!=='imp')loadList()}
+let EX=[];
+async function loadList(){
+  EX=await (await fetch(API+'/admin/all')).json();
+  $('kExams').textContent=EX.length;$('kPub').textContent=EX.filter(e=>e.published).length;$('kDraft').textContent=EX.filter(e=>!e.published).length;
+  $('list').innerHTML=EX.map(e=>`<tr><td>${e.exam_id}</td><td><b>${esc(e.title)}</b></td><td>75 phút</td>
+   <td><span class="tag ${e.published?'pub':'draft'}">${e.published?'Đã xuất bản':'Bản nháp'}</span></td>
+   <td><div class="row"><button class="s" onclick="preview(${e.exam_id})">Xem / sửa</button>${e.published?'':`<button class="b" onclick="publish(${e.exam_id})">Xuất bản</button>`}<button class="s" onclick="show('stat');stats(${e.exam_id})">Thống kê</button><button class="d" onclick="del(${e.exam_id})">Xóa</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Chưa có đề nào. Hãy nhập đề từ file Word.</td></tr>';
+  $('statPick').innerHTML=EX.map(e=>`<button class="s" onclick="stats(${e.exam_id})">Đề ${e.exam_id}: ${esc(e.title)}</button>`).join('')||'<span class="muted">Chưa có đề.</span>';
+}
+const fi=$('file'),dz=$('drop');
+fi.onchange=()=>{$('fname').textContent=fi.files[0]?fi.files[0].name:'Chưa chọn file'};
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');fi.files=e.dataTransfer.files;fi.onchange()};
+async function upload(){
+  const f=fi.files[0];
+  if(!f){$('upmsg').innerHTML='<div class="err">Chưa chọn file .docx</div>';return}
+  $('upmsg').innerHTML='<div class="card muted">Đang kiểm tra file...</div>';
+  const fd=new FormData();fd.append('file',f);
+  const r=await fetch(API+'/upload',{method:'POST',body:fd});const j=await r.json();
+  if(r.ok){$('upmsg').innerHTML=`<div class="okmsg">File hợp lệ. Đã lưu đề mã ${j.exam_id} (${j.questions} câu). Vào Quản lý đề thi để xem trước và xuất bản.</div>`;toast('Đã lưu đề');loadList()}
+  else{const d=Array.isArray(j.detail)?j.detail:[j.detail||'Lỗi không xác định'];$('upmsg').innerHTML=`<div class="err"><b>File không hợp lệ - chưa lưu vào hệ thống</b><ul>${d.map(x=>`<li>${esc(typeof x==='string'?x:JSON.stringify(x))}</li>`).join('')}</ul></div>`}
+}
+async function publish(id){if(!confirm('Xuất bản đề '+id+' cho sinh viên?'))return;await fetch(`${API}/${id}/publish`,{method:'POST'});toast('Đã xuất bản');loadList()}
+async function del(id){if(!confirm('Xóa hẳn đề '+id+' và mọi bài làm? Không thể hoàn tác.'))return;await fetch(`${API}/admin/${id}`,{method:'DELETE'});$('previewBox').style.display='none';toast('Đã xóa');loadList()}
+async function stats(id){
+  const j=await (await fetch(`${API}/${id}/stats`)).json();
+  $('statsBox').style.display='';$('statsTitle').textContent=`Đề ${id}: ${j.attempts} lượt làm · Điểm TB: ${j.avg_score==null?'chưa có':j.avg_score+' câu đúng'} · Top 10 câu sai nhiều nhất`;
+  const mx=Math.max(1,...j.top_missed.map(m=>m.wrong_count));
+  $('stats').innerHTML=j.top_missed.length?j.top_missed.map(m=>`<div class="bar"><div class="n">Câu ${m.question_no}</div><div class="t"><i style="width:${m.wrong_count/mx*100}%"></i></div><div class="c">${m.wrong_count} lượt sai</div></div>`).join(''):'<span class="muted">Chưa có bài làm nào.</span>';
+}
+async function preview(id){
+  const j=await (await fetch(`${API}/admin/${id}/preview`)).json();
+  $('previewBox').style.display='';$('prevTitle').textContent=`Xem trước đề ${id}: ${j.title}`;
+  let last=null;
+  $('preview').innerHTML=j.questions.map(q=>{const sp=q.passage&&q.passage!==last;last=q.passage||last;
+   return `${sp?`<div class="passage">${esc(q.passage)}</div>`:''}<div class="q" id="q${q.no}"><b>Câu ${q.no}</b> <span class="muted">(Part ${q.part})</span><div style="margin:6px 0">${esc(q.text||'')}</div>
+   ${q.options.map((o,i)=>`<div class="opt ${i===q.correct_index?'right':''}"><b>${L[i]}</b>${esc(o)}</div>`).join('')}
+   <div class="row" style="margin-top:10px"><label>Đáp án đúng: <select id="c${q.question_id}">${[0,1,2,3].map(i=>`<option value="${i}" ${i===q.correct_index?'selected':''}>${L[i]}</option>`).join('')}</select></label></div>
+   <textarea id="h${q.question_id}" rows="2" placeholder="Gợi ý giải thích">${esc(q.hint||'')}</textarea>
+   <div style="margin-top:8px"><button class="b" onclick="saveQ(${q.question_id},${id})">Lưu câu ${q.no}</button></div></div>`}).join('');
+  $('nav').innerHTML=j.questions.map(q=>`<a href="#q${q.no}">${q.no}</a>`).join('');
+  $('previewBox').scrollIntoView({behavior:'smooth'});
+}
+async function saveQ(qid,examId){
+  const body={correct_index:+$('c'+qid).value,hint:$('h'+qid).value};
+  const r=await fetch(`${API}/admin/question/${qid}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  toast(r.ok?'Đã lưu':'Lưu thất bại');if(r.ok){const y=scrollY;await preview(examId);scrollTo(0,y)}
+}
+loadList();
+</script>
+</body>
+</html>

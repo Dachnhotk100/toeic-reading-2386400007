@@ -79,7 +79,6 @@ class ResultRecord {
 
   int get total => correct + wrong + skipped;
   double get percent => total == 0 ? 0 : correct / total * 100;
-  int get scaled => toeicReadingScale(correct, total);
 }
 
 /// Trạng thái dùng chung của app (mã sinh viên, lịch sử bài làm trong phiên).
@@ -104,28 +103,4 @@ String fmtDuration(Duration d) {
 String fmtDate(DateTime d) {
   String two(int n) => n.toString().padLeft(2, '0');
   return '${two(d.day)}/${two(d.month)}/${d.year} ${two(d.hour)}:${two(d.minute)}';
-}
-
-/// Điểm quy đổi TOEIC Reading (thang 5-495) từ số câu đúng.
-/// Bảng neo tham khảo (số câu đúng trên 100 -> điểm); giữa các mốc nội suy tuyến tính.
-/// Lưu ý: bảng quy đổi chính thức của ETS thay đổi theo từng đề, đây là bản gần đúng.
-const List<List<int>> _scaleAnchors = [
-  [0, 5], [5, 10], [10, 20], [15, 35], [20, 50], [25, 70], [30, 95],
-  [35, 125], [40, 155], [45, 185], [50, 215], [55, 245], [60, 275],
-  [65, 305], [70, 335], [75, 365], [80, 395], [85, 425], [90, 450],
-  [95, 475], [100, 495],
-];
-
-int toeicReadingScale(int correct, int total) {
-  if (total <= 0) return 5;
-  final raw = correct / total * 100; // quy về thang 100 câu
-  for (var i = 1; i < _scaleAnchors.length; i++) {
-    final a = _scaleAnchors[i - 1];
-    final b = _scaleAnchors[i];
-    if (raw <= b[0]) {
-      final t = (raw - a[0]) / (b[0] - a[0]);
-      return (a[1] + (b[1] - a[1]) * t).round();
-    }
-  }
-  return 495;
 }

@@ -230,10 +230,10 @@ class _HistoryTab extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('${r.scaled}/495',
+                      Text('${r.correct}/${r.total}',
                           style: const TextStyle(
                               fontSize: 20, fontWeight: FontWeight.w800, color: kBlue)),
-                      Text('${r.correct}/${r.total} câu đúng',
+                      Text('${r.percent.toStringAsFixed(0)}% đúng',
                           style: const TextStyle(color: kMute, fontSize: 12)),
                     ],
                   ),
@@ -270,11 +270,11 @@ class _LatestResultTab extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('${r.scaled}',
+                    Text('${r.correct}/${r.total}',
                         style: const TextStyle(
-                            color: Colors.white, fontSize: 48, fontWeight: FontWeight.w800)),
-                    const Text('trên thang 495',
-                        style: TextStyle(color: Colors.white, fontSize: 12)),
+                            color: Colors.white, fontSize: 40, fontWeight: FontWeight.w800)),
+                    const Text('câu đúng',
+                        style: TextStyle(color: Colors.white, fontSize: 13)),
                   ],
                 ),
               ),
@@ -282,7 +282,7 @@ class _LatestResultTab extends StatelessWidget {
             const SizedBox(height: 10),
             Center(
               child: Text(
-                '${r.correct}/${r.total} câu đúng  ·  Sai ${r.wrong}  ·  Bỏ qua ${r.skipped}',
+                'Đạt ${r.percent.toStringAsFixed(0)}%  ·  Sai ${r.wrong}  ·  Bỏ qua ${r.skipped}',
                 style: const TextStyle(color: kMute, fontWeight: FontWeight.w600),
               ),
             ),

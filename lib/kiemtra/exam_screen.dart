@@ -94,6 +94,7 @@ class _ExamScreenState extends State<ExamScreen> {
   late Duration _remaining;
   Timer? _timer;
   bool _locked = false; // khóa chọn đáp án khi đã nộp hoặc hết giờ
+  bool _submitting = false;
   int _index = 0;
   final Set<int> _warnedAt = {}; // các mốc (phút) đã cảnh báo
   final Set<int> _marked = {}; // câu đánh dấu xem lại
@@ -194,9 +195,12 @@ class _ExamScreenState extends State<ExamScreen> {
   }
 
   Future<void> _finish({bool auto = false}) async {
-    if (_locked) return;
+    if (_submitting) return;
     _timer?.cancel();
-    setState(() => _locked = true);
+    setState(() {
+      _locked = true;
+      _submitting = true;
+    });
     if (auto) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -219,7 +223,11 @@ class _ExamScreenState extends State<ExamScreen> {
         ];
       } catch (err) {
         if (!mounted) return;
-        setState(() => _locked = false);
+        setState(() {
+          _submitting = false;
+          // Hết giờ thì vẫn giữ khóa chọn đáp án, chỉ cho phép bấm nộp lại
+          if (!auto) _locked = false;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             behavior: SnackBarBehavior.floating,
@@ -519,8 +527,10 @@ class _ExamScreenState extends State<ExamScreen> {
                 const SizedBox(height: 8),
                 FilledButton(
                   style: FilledButton.styleFrom(backgroundColor: kNavy),
-                  onPressed: _locked ? null : _confirmSubmit,
-                  child: const Text('Nộp bài'),
+                  onPressed: _submitting
+                      ? null
+                      : (_locked ? () => _finish(auto: true) : _confirmSubmit),
+                  child: Text(_locked ? 'Gửi lại bài làm' : 'Nộp bài'),
                 ),
               ],
             ),
@@ -650,7 +660,6 @@ class ResultScreen extends StatelessWidget {
     }
     final total = questions.length;
     final percent = total == 0 ? 0.0 : correct / total * 100;
-    final scaled = toeicReadingScale(correct, total);
 
     return Scaffold(
       appBar: AppBar(
@@ -673,16 +682,16 @@ class ResultScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    '$scaled',
+                    '$correct/$total',
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 52,
+                      fontSize: 42,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   const Text(
-                    'trên thang 495',
-                    style: TextStyle(color: Colors.white, fontSize: 13),
+                    'câu đúng',
+                    style: TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ],
               ),
@@ -691,7 +700,7 @@ class ResultScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Center(
             child: Text(
-              '$correct/$total câu đúng (${percent.toStringAsFixed(0)}%)  ·  ${fmtDuration(used)}',
+              'Đạt ${percent.toStringAsFixed(0)}%  ·  Thời gian ${fmtDuration(used)}',
               style: const TextStyle(color: kMute, fontWeight: FontWeight.w600),
             ),
           ),
